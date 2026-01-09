@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+        h1 {
+            padding-top: 20px;
+            padding-bottom: 20px;
+            background-color: rgb(22, 22, 94);
+            color: aliceblue;
+        }
+
+        .background_border {
+            background-color: aliceblue;
+            width: 800px;
+            min-height: 800px;
+        }
+
+        .form-box input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0 10px 0;
+            font-size: 20px;
+        }
+
+        #addbtn  {
+            background-color: rgb(22, 22, 94);
+            color: aliceblue;
+            border: 1px solid aliceblue;
+            font-size: 20px;
+        }
+        ul{
+            list-style: none;
+            margin: 0;
+             padding: 0;
+        }
+        li{
+            display: flex;
+            justify-content: space-between;
+            margin-top:20px;
+            padding: 20px;
+            background-color: rgb(218, 218, 218);
+            font-size: 20px;
+        }
+      
+    </style>
+    <title>List</title>
+</head>
+
+<body ng-app="myapp" ng-controller="myctrl">
+
+    <div class="container-md text-center mt-5 background_border">
+        <h1>Items List</h1>
+        <hr>
+        <div class="form-box">
+            <input ng-model="list_items" placeholder="enter item">
+            <input type="button" id="addbtn" value="add item" ng-click="add_item()">
+        </div>
+        <ul>
+            <li ng-repeat="item in items">{{item}} <input type="button" id="deletebtn" value="x" ng-click="delete_item($index)"></li>
+        </ul>
+    </div>
+    <script>
+        var app = angular.module("myapp", []);
+        app.controller("myctrl", function ($scope) {
+            $scope.items = [];
+            $scope.add_item = function () {
+                $scope.items.push($scope.list_items);
+                $scope.list_items = "";
+            };
+
+            $scope.delete_item = function (index) {
+                $scope.items.splice(index, 1);
+            }
+
+        });
+    </script>
+</body>
+
+</html>

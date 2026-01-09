@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html ng-app="loginApp">
+<head>
+    <meta charset="UTF-8">
+    <title>Login Form</title>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+    <style>
+
+    </style>
+</head>
+
+<body ng-controller="loginCtrl">
+
+<form name="loginForm" novalidate>
+
+    <h3>Login</h3>
+
+    <!-- Username -->
+    <input type="text"
+           name="username"
+           ng-model="user.username" 
+           placeholder="Username"
+           required> 
+           <!-- because of user.username it groups username and password means it creates structure liek this:
+           user={
+            username="input_from_user",
+            password="password_from_user"
+           }
+           -->
+
+    <br>
+    <span ng-show="loginForm.username.$touched && loginForm.username.$invalid">
+        Username is required
+    </span>
+
+    <br><br>
+
+    <!-- Password -->
+    <input type="password"
+           name="password"
+           ng-model="user.password"
+           placeholder="Password"
+           required
+           ng-minlength="4">
+
+    <br>
+    <span ng-show="loginForm.password.$touched && loginForm.password.$invalid">
+        Password must be at least 4 characters
+    </span>
+
+    <br><br>
+
+    <!-- Button -->
+    <button ng-click="login()" ng-disabled="loginForm.$invalid">
+        Login
+    </button>
+
+</form>
+
+<script>
+    var app = angular.module("loginApp", []);
+
+    app.controller("loginCtrl", function($scope) {
+        $scope.user = {};
+
+        $scope.login = function() {
+            if($scope.user.username==='azra' && $scope.user.password==='pass'){
+                alert("logged in!");
+            }
+            else{
+                alert("sorry");
+            }
+        };
+    });
+</script>
+
+</body>
+</html>

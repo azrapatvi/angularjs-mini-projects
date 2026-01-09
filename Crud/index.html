@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="myapp">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+        }
+
+        h1 {
+            margin-bottom: 50px;
+        }
+
+        .container {
+            margin-top: 50px;
+            background-color: #fff;
+            padding: 50px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            width: 400px;
+            text-align: center;
+        }
+
+        input {
+            padding: 10px;
+            /* or keep 20px if you want taller input */
+            width: 100%;
+
+            font-size: 20px;
+            box-sizing: border-box;
+            /* important */
+        }
+
+        #add_btn {
+            background-color: rgb(9, 50, 50);
+            color: white;
+            margin-top: 10px;
+            border-radius: 30px;
+            padding: 20px;
+            width: 100%;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            /* remove gaps */
+            margin-top: 20px;
+            font-size: 16px;
+        }
+
+        th {
+            background-color: rgb(9, 50, 50);
+            color: white;
+            padding: 12px;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+            /* zebra rows */
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        /* action buttons */
+        td button {
+            padding: 6px 10px;
+            margin: 2px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        /* edit button */
+        td button:first-child {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        /* delete button */
+        td button:last-child {
+            background-color: #e74c3c;
+            color: white;
+        }
+    </style>
+    <title>CRUD</title>
+</head>
+
+<body ng-controller="myctrl">
+
+
+    <div class="container">
+        <h1>Crud Application</h1>
+        <form name="form_data" novalidate>
+            <input ng-model="item" placeholder="enter name of item" required>
+
+            <button ng-disabled="form_data.$invalid" ng-click="submit_info()" id="add_btn"><b>ADD</b></button>
+            <table>
+                <tr>
+                    <th>id</th>
+                    <th>items</th>
+                    <th>actions</th>
+                </tr>
+                <tr ng-repeat="item in items">
+                    <td>{{$index+1}}</td>
+                    <td>{{item}}</td>
+                    <td><button ng-click="edit_item($index)">edit</button><button
+                            ng-click="delete_item($index)">delete</button></td>
+                </tr>
+            </table>
+        </form>
+    </div>
+    <script>
+        var app = angular.module("myapp", []);
+
+        app.controller("myctrl", function ($scope) {
+            $scope.items = []
+            $scope.item = '';
+            $scope.submit_info = function () {
+                alert("added");
+                $scope.items.push($scope.item);
+
+                $scope.item = '';
+
+            };
+            $scope.delete_item = function (index) {
+                var yes_no = confirm("Do you want to continue?");
+                if (yes_no) {
+                    $scope.items.splice(index, 1);
+                }
+            }
+            $scope.edit_item = function (index) {
+                var result = prompt("edit item:", $scope.items[index]);
+                if (result) {
+                    if (index !== -1) {
+                        $scope.items[index] = result;
+                    };
+                };
+            };
+        });
+    </script>
+</body>
+
+</html>

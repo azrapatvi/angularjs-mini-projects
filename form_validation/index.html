@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="myapp">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>form validation</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            height:80vh;
+            font-size:20px;
+        }
+
+        input {
+            display: block;
+            font-size: 20px;
+            padding: 10px;
+            margin: 5px;
+            width: 100%;
+        }
+        button{
+            font-size: 20px;
+            margin: 10px;
+            width: 100%;
+            background-color:aliceblue
+        }
+        span{
+            color:rgb(176, 0, 0);
+        }
+    </style>
+</head>
+
+<body ng-controller="myctrl">
+    <form name="formdetails" novalidate>
+        <input name="fname" ng-model="user.fname" placeholder="enter first name" required>
+        <span ng-show="formdetails.fname.$touched && formdetails.fname.$invalid">first name is required</span>
+
+        <input name="lname" ng-model="user.lname" placeholder="enter last name" required>
+        <span ng-show="formdetails.lname.$touched && formdetails.lname.$invalid">last name is required</span>
+
+        <input  name="age" type="number" ng-model="user.age" placeholder="enter age" required>
+        <span ng-show="formdetails.age.$touched && formdetails.age.$invalid">age is required</span>
+
+        <input name="mobile_number" type="number" ng-model="user.mobile_number" placeholder="enter mobile number" ng-pattern="/^[0-9]{10}$/"
+            required>
+        <span ng-show="formdetails.mobile_number.$touched && formdetails.mobile_number.$invalid">Mobile number must be 10 digits</span>
+
+        <input name="email" type="email" ng-model="user.email" placeholder="enter email" required>
+        <span ng-show="formdetails.email.$touched && formdetails.email.$invalid">enter valid email</span>
+
+        <button ng-click="submit()" ng-disabled="formdetails.$invalid">submit</button>
+    </form>
+
+    <script>
+        var app = angular.module("myapp", []);
+
+        app.controller("myctrl", function ($scope) {
+            $scope.user = {};
+
+            $scope.submit = function () {
+                alert("submitted!");
+                $scope.formdetails.$setUntouched();
+                $scope.user='';
+            };
+        });
+    </script>
+
+</body>
+</html>

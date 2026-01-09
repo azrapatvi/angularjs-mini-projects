@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+    <style>
+        body{
+    display: flex;
+    justify-content: center;   /* center horizontally */ 
+    height: 80vh;  
+    margin:0;           /* full screen height */
+}
+h1{
+    text-align: center;
+    font-size: 32px;
+}
+        div{
+            display: block;
+        }
+        input[type='number']{
+            padding: 10px;
+            margin: 5px;
+            font-size: 20px;
+            width: 100%;
+        }
+        input[type='button']{
+            margin: 0;
+            padding: 10px;
+            margin: 5px;
+            font-size: 20px;
+            width: 100%;
+        }
+    </style>
+    <title>Document</title>
+</head>
+<body ng-app="myapp">
+
+    <div ng-controller="myctrl">
+        <h1>Basic Calculator</h1><hr>
+        <input type="number" ng-model="num1" placeholder="enter 1st number">
+        <input type="number" ng-model="num2" placeholder="enter2nd number">
+
+        <div>
+            <input type="button" value="Addition" ng-click="add()">
+        <input type="button" value="Subtraction" ng-click="sub()">
+        <input type="button" value="Multiplication" ng-click="multiply()">
+        <input type="button" value="Division" ng-click="divide()">
+        <h1>result:{{result}}</h1>  
+        </div>
+
+        
+    </div>
+    
+    <script>
+        var app=angular.module("myapp",[]);
+
+        app.controller('myctrl',function($scope){
+
+            $scope.add=function(){
+                $scope.result=$scope.num1+$scope.num2;
+            };
+            $scope.sub=function(){
+                $scope.result=$scope.num1-$scope.num2;
+            };
+            $scope.multiply=function(){
+                $scope.result=$scope.num1*$scope.num2;
+            };
+            $scope.divide=function(){
+                $scope.result=$scope.num1/$scope.num2;
+            };
+        });
+    </script>
+</body>
+</html>
